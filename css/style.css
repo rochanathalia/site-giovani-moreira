@@ -119,7 +119,7 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
 /* ========================================
    EFEITO — SEÇÕES APARECEM NA ROLAGEM
 ======================================== */
-.com-js [data-aparecer] { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--atraso, 0s); }
+.com-js [data-aparecer] { opacity: 0; transform: translateY(48px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--atraso, 0s); }
 .com-js [data-aparecer].visivel { opacity: 1; transform: none; }
 
 /* ========================================
@@ -203,24 +203,38 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
 /* ========================================
    3. SOBRE — QUEM É O GIOVANI
 ======================================== */
-.sobre { padding-block: var(--espaco); background: var(--areia); }
-.sobre .container { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(48px, 8vw, 112px); align-items: center; }
-.sobre__foto { position: relative; margin: 0 0 22px 22px; }
-/* Moldura fina deslocada atrás da foto */
-.sobre__foto::before { content: ""; position: absolute; inset: 22px 22px -22px -22px; border: 1px solid var(--caramelo); border-radius: var(--raio); }
-.sobre__foto img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); filter: saturate(.85); }
-.sobre__selo {
-    position: absolute; right: -28px; bottom: 36px;
-    display: flex; align-items: center; gap: 16px; max-width: 250px; padding: 18px 24px;
-    background: var(--grafite); color: var(--off-white); border-radius: var(--raio);
-    font-size: .9375rem; font-weight: 500; line-height: 1.4;
-    box-shadow: 0 16px 36px rgb(15 12 10 / .28);
-}
-.sobre__selo b { font: 300 3.25rem/1 var(--titulo); letter-spacing: -.03em; color: var(--caramelo-claro); }
-.sobre__texto > p:not(.rotulo) { max-width: 35em; margin-top: 18px; }
-.sobre__texto > .sobre__destaque { margin-top: 24px; font: 400 clamp(1.1875rem, 1.7vw, 1.375rem)/1.45 var(--titulo); color: var(--nogueira); }
-.sobre__pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 38px; padding-top: 28px; border-top: 1px solid #D5C3B0; font-size: .9375rem; line-height: 1.5; }
-.sobre__pilares strong { display: block; margin-bottom: 4px; font-size: 1.0625rem; color: var(--grafite); }
+.sobre { padding-block: calc(var(--espaco) + 24px) var(--espaco); background: var(--areia); }
+.sobre .container { display: grid; grid-template-columns: 5fr 6fr; column-gap: clamp(56px, 8vw, 112px); }
+
+/* Foto com moldura fina deslocada */
+.sobre__foto { position: relative; min-height: clamp(480px, 46vw, 610px); }
+.sobre__foto::before { content: ""; position: absolute; inset: -22px -22px 22px 22px; border: 1px solid var(--caramelo); border-radius: var(--raio); }
+.sobre__foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: var(--raio); filter: saturate(.85); }
+
+/* Selo: corte de madeira com 15 anéis */
+.sobre__selo { position: absolute; top: -56px; left: calc(-1 * min(72px, var(--margem) - 12px)); width: 232px; aspect-ratio: 1; border-radius: 50%; background: #E6C9AC; box-shadow: 0 0 0 1px rgb(138 85 48 / .35), 0 22px 44px rgb(60 38 20 / .3); }
+.sobre__selo img, .sobre__selo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sobre__selo path { fill: none; stroke: none; }
+.sobre__selo text { stroke: none; fill: var(--grafite); font-family: var(--titulo); }
+.sobre__selo-texto { font-size: 14px; font-weight: 500; text-transform: uppercase; }
+.sobre__selo-numero { font-size: 60px; font-weight: 300; letter-spacing: -.05em; }
+/* Os anéis giram até o lugar quando a seção aparece */
+.com-js .sobre__selo img { transform: rotate(-120deg); transition: transform 2.2s cubic-bezier(.2, .8, .2, 1) .2s; }
+.com-js .visivel .sobre__selo img { transform: none; }
+
+/* Título e apresentação */
+.sobre__texto { align-self: center; padding-bottom: 72px; }
+.sobre__texto h2 { font-size: clamp(2.375rem, 4.4vw, 3.875rem); line-height: 1.04; letter-spacing: -.04em; }
+.sobre__texto h2 span { color: var(--nogueira); }
+.sobre__texto p:not(.rotulo) { max-width: 34em; margin-top: 18px; }
+.sobre__texto .sobre__destaque { max-width: 24em; margin-top: 28px; font: 400 clamp(1.25rem, 1.8vw, 1.4375rem)/1.4 var(--titulo); letter-spacing: -.015em; color: var(--grafite); }
+
+/* Especialidades: faixa escura sobre a foto */
+.sobre__pilares { grid-column: 1 / -1; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); margin: -72px 0 0 64px; background: var(--grafite); border-radius: var(--raio); box-shadow: 0 28px 56px rgb(40 26 14 / .28); }
+.sobre__pilares li { display: flex; gap: 20px; margin-block: 36px; padding-inline: 32px; font-size: 1rem; line-height: 1.5; color: var(--texto-claro); }
+.sobre__pilares li + li { border-left: 1px solid var(--linha-escura); }
+.sobre__pilares svg { flex: none; width: 38px; height: 38px; stroke-width: 1.1; color: var(--caramelo-claro); }
+.sobre__pilares strong { display: block; margin-bottom: 4px; font-size: 1.1875rem; line-height: 1.3; color: #fff; }
 
 /* ========================================
    6. COMPETÊNCIAS — FOTO + TEXTO
@@ -293,22 +307,23 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
 ======================================== */
 .empresas { padding-block: var(--espaco); background: var(--madeira-clara); }
 .empresas .rotulo { color: #6A3E1D; }
-.empresas__chamada { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(40px, 6vw, 88px); align-items: end; }
-.empresas__chamada p:not(.rotulo) { color: #33271D; }
-.empresas__acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.empresas .container { display: grid; grid-template-columns: 5fr 7fr; gap: 56px clamp(48px, 7vw, 104px); align-items: start; }
+.empresas__chamada { position: sticky; top: 120px; }
+.empresas__chamada > p:not(.rotulo) { max-width: 30em; margin-top: 24px; color: #33271D; }
+.empresas__acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 .empresas__acoes .botao { padding-inline: 22px; }
-.empresas__subtitulo { display: flex; align-items: center; gap: 24px; margin: clamp(48px, 5vw, 72px) 0 28px; font: 400 1.5rem/1.2 var(--titulo); color: var(--grafite); }
+@media (min-width: 1025px) { .empresas__acoes { display: grid; justify-content: start; } }
+.empresas__subtitulo { display: flex; align-items: center; gap: 24px; margin: 0 0 28px; font: 400 1.5rem/1.2 var(--titulo); color: var(--grafite); }
 .empresas__subtitulo::after { content: ""; flex: 1; height: 1px; background: #A67B55; }
 
-/* Público empresarial: quatro fotos verticais com legenda */
-.publico { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.publico li { position: relative; overflow: hidden; display: flex; align-items: flex-end; aspect-ratio: 5 / 7; border-radius: var(--raio); background: var(--grafite); }
-.publico img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
-.publico li:hover img { transform: scale(1.05); }
-.publico li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 16 13 / .94) 0, rgb(20 16 13 / .78) 28%, transparent 62%); }
-.publico div { position: relative; z-index: 1; padding: 24px; }
-.publico h4 { margin: 0; font: 400 1.3125rem/1.2 var(--titulo); color: #fff; }
-.publico p { margin-top: 8px; font-size: .9375rem; line-height: 1.5; color: #E4DDD6; }
+/* Público empresarial: fotos horizontais, com o texto logo abaixo */
+.publico { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+.publico li { overflow: hidden; }
+.publico img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--raio); filter: saturate(.8); transition: filter .6s ease; }
+.publico li:hover img { filter: none; }
+.publico div { padding-top: 16px; }
+.publico h4 { margin: 0; font: 400 1.3125rem/1.25 var(--titulo); letter-spacing: -.015em; color: var(--grafite); }
+.publico p { margin-top: 4px; font-size: 1rem; line-height: 1.5; color: #33271D; }
 
 /* ========================================
    8. DIFERENCIAIS — POR QUE ME CONTRATAR
@@ -323,23 +338,21 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
    9. AGENDAMENTO — PEDIDO DE VISITA E CONTATO
 ======================================== */
 .agendamento { padding-block: var(--espaco); background: var(--grafite) url("../images/aneis.svg") calc(50% - 620px) 60% / 1200px no-repeat; color: var(--texto-claro); }
-.agendamento .container { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
 .agendamento .rotulo { color: var(--caramelo-claro); }
 .agendamento h2 { color: #fff; }
-.agendamento__info > p:not(.rotulo) { max-width: 31em; margin-top: 22px; }
-.contatos { margin-top: 40px; }
-.contatos li { display: flex; align-items: center; gap: 18px; padding-block: 17px; border-top: 1px solid var(--linha-escura); font-weight: 500; color: #fff; overflow-wrap: anywhere; }
+.agendamento__info { display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(40px, 6vw, 88px); align-items: end; margin-bottom: clamp(40px, 4.5vw, 60px); }
+.agendamento__info p:not(.rotulo) { max-width: 34em; }
+.contatos { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 24px; }
+.contatos li { display: flex; align-items: center; gap: 12px; font-weight: 500; color: #fff; overflow-wrap: anywhere; }
 .contatos li[hidden] { display: none; }
 .contatos svg { color: var(--caramelo-claro); }
 .contatos a { text-decoration: none; }
 .contatos a:hover { color: var(--madeira-clara); }
 
-/* Como funciona: três passos numerados */
-.passos { margin: 44px 0 0; padding: 0; list-style: none; counter-reset: passo; }
-.passos li { position: relative; counter-increment: passo; padding: 0 0 26px 58px; font-size: 1rem; line-height: 1.55; }
-.passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--caramelo); border-radius: 50%; font-size: .9375rem; color: var(--caramelo-claro); }
-.passos li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 6px; width: 1px; background: var(--linha-escura); }
-.passos li:last-child { padding-bottom: 0; }
+/* Como funciona: três passos numerados, lado a lado */
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: clamp(40px, 4.5vw, 60px) 0 0; padding: 0; list-style: none; counter-reset: passo; }
+.passos li { position: relative; counter-increment: passo; padding-left: 58px; font-size: 1rem; line-height: 1.55; }
+.passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--caramelo); border-radius: 50%; font-size: 1rem; color: var(--caramelo-claro); }
 .passos strong { display: block; color: #fff; }
 
 /* ========================================
@@ -395,11 +408,22 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
     .opcoes label:hover input:not(:checked) + span { background: var(--areia); transform: scale(1.03); box-shadow: inset 0 0 0 1px var(--caramelo), 0 8px 18px rgb(74 50 30 / .12); }
 }
 
-.formulario .botao, .formulario__nota { grid-column: 1 / -1; }
-.formulario .botao { min-height: 60px; font-size: 1.0625rem; }
+.formulario__envio { grid-column: 1 / -1; }
+.formulario .botao { width: 100%; min-height: 60px; font-size: 1.0625rem; }
 @media (hover: hover) { .formulario .botao:hover { transform: scale(1.02); } }
 .formulario .botao svg { width: 24px; height: 24px; }
-.formulario__nota { margin-top: -14px; font-size: .9375rem; line-height: 1.5; text-align: center; }
+.formulario__nota { margin-top: 14px; font-size: .9375rem; line-height: 1.5; text-align: center; }
+
+/* No computador, o formulário ocupa a largura toda e cabe em uma tela */
+@media (min-width: 1025px) {
+    .formulario { grid-template-columns: repeat(12, 1fr); gap: 36px 32px; padding: 44px 56px 48px; }
+    .formulario__topo { display: flex; align-items: baseline; justify-content: space-between; gap: 32px; padding-bottom: 24px; }
+    .formulario__topo p { margin-top: 0; }
+    .campo--terco { grid-column: span 4; }
+    .opcoes, .campo--detalhes { grid-column: span 7; }
+    .periodo, .formulario__envio { grid-column: span 5; }
+    .opcoes { align-content: flex-start; }
+}
 
 /* ========================================
    RODAPÉ
@@ -445,14 +469,16 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
     .hero__foto { width: 60%; }
 
     .diferenciais .container { grid-template-columns: 1fr; }
-    .sobre .container { gap: 56px; }
-    .sobre__pilares { grid-template-columns: 1fr; gap: 14px; }
+    .sobre .container { column-gap: 48px; }
+    .sobre__selo { width: 170px; top: -72px; }
+    .sobre__foto > img { object-position: 35% 30%; }
+    .sobre__pilares { margin-left: 0; margin-top: -40px; }
+    .sobre__pilares li { flex-direction: column; gap: 14px; margin-block: 28px; padding-inline: 22px; }
     .portfolio .topo { grid-template-columns: 1fr; }
-    .publico { grid-template-columns: 1fr 1fr; }
-    .publico li { aspect-ratio: 4 / 3.4; }
+    .empresas .container { grid-template-columns: 1fr; }
+    .empresas__chamada { position: static; }
     .lista-check--dupla { grid-template-columns: 1fr; }
     .diferenciais li:first-child { border-left: 0; }
-    .agendamento .container { gap: 36px; }
 }
 
 /* ========================================
@@ -460,12 +486,7 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
 ======================================== */
 @media (max-width: 860px) {
     .servicos__grade { grid-template-columns: 1fr 1fr; }
-    .topo, .empresas__chamada { grid-template-columns: 1fr; gap: 18px; }
-    .agendamento .container { grid-template-columns: 1fr; gap: 52px; }
-}
-@media (max-width: 1024px) and (min-width: 861px) {
-    .agendamento .container { grid-template-columns: 2fr 3fr; }
-    .formulario { padding: 32px; }
+    .topo, .agendamento__info { grid-template-columns: 1fr; gap: 18px; }
 }
 
 /* ========================================
@@ -496,12 +517,15 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
     .autoridade__numero { font-size: 2.5rem; text-align: center; }
     .autoridade__numero + span { max-width: none; }
 
-    .sobre .container { grid-template-columns: 1fr; gap: 60px; }
-    .sobre__foto { margin: 0 14px 14px; }
-    .sobre__foto::before { inset: 14px 14px -14px -14px; }
-    .sobre__foto img { aspect-ratio: 1 / 1.1; }
-    .sobre__selo { right: -14px; bottom: 24px; padding: 14px 18px; }
-    .sobre__selo b { font-size: 2.75rem; }
+    .sobre { padding-top: 88px; }
+    .sobre .container { grid-template-columns: 1fr; }
+    .sobre__foto { min-height: 0; aspect-ratio: 1 / 1.1; margin-right: 14px; }
+    .sobre__foto::before { inset: -14px -14px 14px 14px; }
+    .sobre__selo { top: auto; bottom: -56px; left: 16px; width: 176px; }
+    .sobre__texto { padding: 96px 0 40px; }
+    .sobre__pilares { grid-template-columns: 1fr; margin-top: 0; padding: 8px 24px; }
+    .sobre__pilares li { flex-direction: row; gap: 18px; margin: 0; padding: 22px 0; }
+    .sobre__pilares li + li { border-left: 0; border-top: 1px solid var(--linha-escura); }
 
     .dividida { grid-template-columns: 1fr; }
     .dividida__foto { min-height: 0; aspect-ratio: 5 / 4; }
@@ -522,11 +546,11 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
     .filtros button { padding-inline: 13px; }
 
     .empresas__acoes .botao, .hero__acoes .botao { width: 100%; }
-    .publico { gap: 14px; }
-    .publico li { aspect-ratio: 3 / 4.4; }
-    .publico div { padding: 16px 14px; }
+    .publico { gap: 28px 14px; }
+    .publico div { padding-top: 12px; }
     .publico h4 { font-size: 1.125rem; }
-    .publico p { margin-top: 6px; font-size: .875rem; }
+    .publico p { font-size: .9375rem; }
+    .passos { grid-template-columns: 1fr; gap: 26px; }
 
     .diferenciais ul { grid-template-columns: 1fr 1fr; gap: 32px 0; }
     .diferenciais li:nth-child(odd) { border-left: 0; }
@@ -554,7 +578,6 @@ h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
     .servicos__grade { grid-template-columns: 1fr; }
     .nome small { font-size: .6875rem; }
     .publico { grid-template-columns: 1fr; }
-    .publico li { aspect-ratio: 4 / 3.4; }
 }
 
 /* ========================================

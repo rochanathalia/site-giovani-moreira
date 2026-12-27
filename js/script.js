@@ -12,7 +12,7 @@ const DADOS = {
     // Salve o PDF na pasta documentos e escreva aqui o caminho.
     // Ex.: "documentos/curriculo-giovani-moreira.pdf"
     // Enquanto estiver vazio, o botão pede o currículo pelo WhatsApp.
-    curriculo: ""
+    curriculo: "documentos/giovani_marceneiro.pdf"
 };
 
 const MENSAGEM_PADRAO = "Olá, Giovani! Vi seu site e gostaria de falar sobre um serviço.";
@@ -38,7 +38,7 @@ document.querySelectorAll('[data-link="email"]').forEach((link) => {
 const curriculo = document.getElementById("curriculo");
 if (DADOS.curriculo) {
     curriculo.href = DADOS.curriculo;
-    curriculo.setAttribute("download", "");
+    curriculo.setAttribute("download", "Curriculo Giovani Moreira.pdf"); // nome que o visitante recebe
 } else {
     curriculo.href = linkWhatsapp("Olá, Giovani! Gostaria de receber o seu currículo.");
 }
@@ -76,6 +76,58 @@ document.querySelectorAll("[data-aparecer]").forEach((item) => {
         item.style.setProperty("--atraso", `${(posicao % 4) * 0.1}s`);
     }
     aparecer.observe(item);
+});
+
+/* ========================================
+   ROLAGEM — MOVIMENTO FLUIDO COM O MOUSE
+   Celular e touchpad já deslizam sozinhos e não são alterados.
+======================================== */
+const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)");
+let destino = 0;       // onde a página deve parar
+let posicao = 0;       // onde ela está agora
+let quadro = 0;        // animação em andamento
+let ultimoGiro = 0;
+let usandoMouse = false;
+
+function pararRolagem() {
+    cancelAnimationFrame(quadro);
+    quadro = 0;
+}
+
+function deslizar(anterior) {
+    quadro = requestAnimationFrame((agora) => {
+        // Se um link ou a barra de rolagem mover a página, deixa ela ir
+        if (Math.abs(window.scrollY - posicao) > 2) return pararRolagem();
+        const tempo = Math.min(agora - anterior, 50);
+        posicao += (destino - posicao) * (1 - Math.exp(-tempo / 130));
+        if (Math.abs(destino - posicao) < 0.5) posicao = destino;
+        window.scrollTo({ top: posicao, behavior: "instant" });
+        if (posicao === destino) quadro = 0;
+        else deslizar(agora);
+    });
+}
+
+window.addEventListener("wheel", (evento) => {
+    // A roda do mouse gira em passos grandes; o touchpad, em passos pequenos
+    const agora = performance.now();
+    if (agora - ultimoGiro > 200) usandoMouse = evento.deltaMode !== 0 || Math.abs(evento.deltaY) >= 60;
+    ultimoGiro = agora;
+
+    if (!usandoMouse || menosMovimento.matches || evento.ctrlKey || evento.shiftKey || !evento.deltaY) return;
+    if (evento.target.closest("dialog, textarea, .menu-aberto .menu")) return;
+
+    evento.preventDefault();
+    const tela = window.innerHeight;
+    const passo = evento.deltaMode === 1 ? 33 : evento.deltaMode === 2 ? tela : 1;
+    if (!quadro) destino = posicao = window.scrollY;
+    const fim = document.documentElement.scrollHeight - tela;
+    destino = Math.max(0, Math.min(fim, destino + evento.deltaY * passo));
+    if (!quadro) deslizar(performance.now());
+}, { passive: false });
+
+// Clique, toque ou teclado assumem o controle na hora
+["pointerdown", "keydown", "touchstart"].forEach((tipo) => {
+    window.addEventListener(tipo, pararRolagem, { passive: true });
 });
 
 /* ========================================
