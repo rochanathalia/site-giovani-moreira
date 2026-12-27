@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- ========================================
+         CONFIGURAÇÕES DA PÁGINA
+    ========================================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Giovani Moreira | Montagem de Móveis e Marcenaria em Florianópolis</title>
+    <meta name="description" content="Giovani Moreira: 15 anos de experiência em marcenaria e montagem de móveis. Atendimento residencial e comercial em Florianópolis, São José e Palhoça.">
+    <meta name="theme-color" content="#1B1B1B">
+    <meta property="og:title" content="Giovani Moreira | Montagem de Móveis e Marcenaria">
+    <meta property="og:description" content="15 anos de experiência em marcenaria e montagem de móveis. Florianópolis, São José e Palhoça.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..600&display=swap">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Ativa o aparecimento das seções; sem JavaScript, tudo já nasce visível -->
+    <script>document.documentElement.classList.add("com-js");</script>
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- ========================================
+         ÍCONES — DESENHOS USADOS NA PÁGINA
+    ========================================= -->
+    <svg class="icones" aria-hidden="true">
+        <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#B47B50" stroke="none"/><path d="M7.500 12.300l3 3 6-6.300" stroke="#fff" stroke-width="2"/></symbol>
+        <symbol id="i-regua" viewBox="0 0 24 24"><path d="M2.500 7l4.500-4.500L21.500 17 17 21.500zM8.500 6.500l2-2M11.500 9.500l1.300-1.300M14.500 12.500l2-2M17.500 15.500l1.300-1.300"/></symbol>
+        <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0zM4 18v2M20 18v2M12 4v9"/></symbol>
+        <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 3v12M7 10.500l5 5 5-5M4 20.500h16"/></symbol>
+        <symbol id="i-maos" viewBox="0 0 24 24"><path d="M11 17l2 2a1 1 0 1 0 3-3M14 14l2.500 2.500a1 1 0 1 0 3-3l-3.880-3.880a3 3 0 0 0-4.240 0l-.88.88a1 1 0 1 1-3-3l2.810-2.810a5.790 5.790 0 0 1 7.060-.87l.47.28a2 2 0 0 0 1.420.25L21 4M21 3l1 11h-2M3 3L2 14l6.500 6.500a1 1 0 1 0 3-3M3 4h8"/></symbol>
+        <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><circle cx="12" cy="12" r="5.500"/><circle cx="12" cy="12" r="1.500"/></symbol>
+        <symbol id="i-acabamento" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12.500L2 9zM2 9h20M11 3L8 9l4 12.500L16 9l-3-6"/></symbol>
+        <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M12 6.500V12l3.500 2"/></symbol>
+        <symbol id="i-telefone" viewBox="0 0 24 24"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720 12.840 12.840 0 0 0 .7 2.810 2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45 12.840 12.840 0 0 0 2.810.7A2 2 0 0 1 22 16.920z"/></symbol>
+        <symbol id="i-email" viewBox="0 0 24 24"><rect x="2" y="4.500" width="20" height="15" rx="2"/><path d="M22 7.500l-10 6.200L2 7.500"/></symbol>
+        <symbol id="i-local" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-whatsapp" viewBox="0 0 32 32"><path stroke-width="2.400" d="M4.500 27.500l1.700-6A12 12 0 1 1 10.700 26z"/><path fill="currentColor" stroke="none" d="M11.700 9.500c.5-.5 1.300-.4 1.600.2l1.100 2.200c.2.4.1.900-.2 1.200l-.8.900c.9 1.800 2.300 3.200 4.200 4l.9-.9c.3-.3.8-.4 1.200-.2l2.200 1.100c.6.3.7 1.100.2 1.600-1 1.200-2.300 1.800-3.800 1.400-3.900-1-6.800-3.900-7.900-7.700-.4-1.500.2-2.800 1.300-3.800z"/></symbol>
+    </svg>
+
+    <!-- ========================================
+         CABEÇALHO — MENU FLUTUANTE
+    ========================================= -->
+    <header class="cabecalho">
+        <a class="nome" href="#inicio">
+            Giovani Moreira
+            <small>Montagem de Móveis | Marcenaria</small>
+        </a>
+
+        <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="menu" id="menu" aria-label="Principal">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#portfolio">Portfólio</a>
+            <a href="#empresas">Para empresas</a>
+            <a class="botao" href="#agendamento">Agendar visita</a>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- ========================================
+             1. HERO — APRESENTAÇÃO PRINCIPAL
+        ========================================= -->
+        <section class="hero" id="inicio">
+            <!-- FOTO PRINCIPAL: troque o src (foto horizontal, com o Giovani à direita) -->
+            <div class="hero__foto">
+                <img src="images/imagem_modelo.jpg" alt="Marceneiro trabalhando uma peça de madeira" width="1000" height="750" fetchpriority="high">
+            </div>
+            <div class="container">
+                <div class="hero__texto">
+                    <p class="rotulo">Montagem de móveis · Marcenaria</p>
+                    <h1>Experiência técnica. Precisão em cada <span>montagem.</span></h1>
+                    <p class="hero__apoio">Montagem, desmontagem e instalação de móveis, com conhecimento em marcenaria e atenção aos detalhes.</p>
+                    <div class="hero__acoes">
+                        <a class="botao" href="#portfolio">Conheça meu trabalho <svg><use href="#i-seta"/></svg></a>
+                        <a class="botao botao--contorno" data-link="whatsapp" href="https://wa.me/5541998966884" target="_blank" rel="noopener">Entrar em contato</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             2. AUTORIDADE — FAIXA DE CONFIANÇA
+        ========================================= -->
+        <section class="autoridade" aria-label="Experiência e atuação">
+            <ul class="container" data-aparecer>
+                <li><b class="autoridade__numero">+15</b><span><strong>Anos de experiência</strong></span></li>
+                <li><svg><use href="#i-regua"/></svg><span><strong>Precisão técnica</strong> Montagem e acabamento</span></li>
+                <li><svg><use href="#i-sofa"/></svg><span><strong>Mobiliário</strong> Residencial e comercial</span></li>
+            </ul>
+        </section>
+
+        <!-- ========================================
+             3. SOBRE — QUEM É O GIOVANI
+        ========================================= -->
+        <section class="sobre" id="sobre">
+            <div class="container">
+                <!-- FOTO DO GIOVANI: substitua o arquivo images/sobre.jpg (foto vertical) -->
+                <div class="sobre__foto" data-aparecer>
+                    <img src="images/sobre.jpg" alt="Espaço para a foto de Giovani Moreira" loading="lazy" width="800" height="1000">
+                    <p class="sobre__selo"><b>15</b> anos entre a marcenaria e a montagem</p>
+                </div>
+
+                <div class="sobre__texto" data-aparecer>
+                    <p class="rotulo">01 / Sobre mim</p>
+                    <h2>Quem conhece a madeira monta melhor.</h2>
+                    <p class="sobre__destaque">Sou Giovani Moreira e trabalho há 15 anos com marcenaria e montagem de móveis.</p>
+                    <p>Essa vivência me fez entender o móvel por inteiro: como ele é construído, como cada peça se encaixa e o que garante firmeza, alinhamento e durabilidade. É esse olhar técnico que levo para cada casa, loja e empresa que atendo.</p>
+                    <ul class="sobre__pilares">
+                        <li><strong>Marcenaria</strong> Estruturas, encaixes e acabamentos</li>
+                        <li><strong>Montagem</strong> Móveis planejados e modulados</li>
+                        <li><strong>Instalação</strong> Nivelamento, fixação e regulagem</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             4. SERVIÇOS — O QUE O GIOVANI FAZ
+        ========================================= -->
+        <section class="servicos" id="servicos">
+            <div class="container">
+                <div class="topo" data-aparecer>
+                    <div>
+                        <p class="rotulo">02 / Serviços</p>
+                        <h2>O que posso executar.</h2>
+                    </div>
+                    <p>Do móvel na caixa ao ambiente pronto para usar. Escolha um serviço e o pedido de agendamento já vai preenchido.</p>
+                </div>
+
+                <!-- Fotos: substitua os arquivos em images/servicos/
+                     data-servico deve ser igual a uma opção do formulário -->
+                <ul class="servicos__grade">
+                    <li data-aparecer><a class="cartao" href="#agendamento" data-servico="Montagem de móveis">
+                        <img src="images/servicos/montagem.jpg" alt="" loading="lazy" width="720" height="450">
+                        <h3>Montagem</h3>
+                        <p>Guarda-roupas, cozinhas, camas e estantes.</p>
+                        <span class="cartao__acao">Agendar <svg><use href="#i-seta"/></svg></span>
+                    </a></li>
+                    <li data-aparecer><a class="cartao" href="#agendamento" data-servico="Desmontagem e remontagem">
+                        <img src="images/servicos/desmontagem.jpg" alt="" loading="lazy" width="720" height="450">
+                        <h3>Desmontagem</h3>
+                        <p>E remontagem no novo endereço após a mudança.</p>
+                        <span class="cartao__acao">Agendar <svg><use href="#i-seta"/></svg></span>
+                    </a></li>
+                    <li data-aparecer><a class="cartao" href="#agendamento" data-servico="Instalação de móveis">
+                        <img src="images/servicos/instalacao.jpg" alt="" loading="lazy" width="720" height="450">
+                        <h3>Instalação</h3>
+                        <p>Armários aéreos, painéis, nichos e prateleiras.</p>
+                        <span class="cartao__acao">Agendar <svg><use href="#i-seta"/></svg></span>
+                    </a></li>
+                    <li data-aparecer><a class="cartao" href="#agendamento" data-servico="Marcenaria">
+                        <img src="images/servicos/marcenaria.jpg" alt="" loading="lazy" width="720" height="450">
+                        <h3>Marcenaria</h3>
+                        <p>Adaptações e acabamentos em madeira.</p>
+                        <span class="cartao__acao">Agendar <svg><use href="#i-seta"/></svg></span>
+                    </a></li>
+                    <li data-aparecer><a class="cartao" href="#agendamento" data-servico="Ajustes e reparos">
+                        <img src="images/servicos/ajustes.jpg" alt="" loading="lazy" width="720" height="450">
+                        <h3>Ajustes</h3>
+                        <p>Portas, gavetas, dobradiças e corrediças.</p>
+                        <span class="cartao__acao">Agendar <svg><use href="#i-seta"/></svg></span>
+                    </a></li>
+                    <li data-aparecer><a class="cartao" href="#agendamento" data-servico="Mobiliário comercial">
+                        <img src="images/servicos/comercial.jpg" alt="" loading="lazy" width="720" height="450">
+                        <h3>Mobiliário comercial</h3>
+                        <p>Móveis para lojas, escritórios e empresas.</p>
+                        <span class="cartao__acao">Agendar <svg><use href="#i-seta"/></svg></span>
+                    </a></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========================================
+             5. PORTFÓLIO — TRABALHOS REALIZADOS
+        ========================================= -->
+        <section class="portfolio" id="portfolio">
+            <div class="container">
+                <div class="topo" data-aparecer>
+                    <div>
+                        <p class="rotulo">03 / Portfólio</p>
+                        <h2>Trabalhos realizados.</h2>
+                    </div>
+                    <div class="filtros" role="group" aria-label="Filtrar trabalhos">
+                        <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+                        <button type="button" data-filtro="cozinhas" aria-pressed="false">Cozinhas</button>
+                        <button type="button" data-filtro="quartos" aria-pressed="false">Quartos</button>
+                        <button type="button" data-filtro="escritorios" aria-pressed="false">Escritórios</button>
+                        <button type="button" data-filtro="outros" aria-pressed="false">Outros</button>
+                    </div>
+                </div>
+
+                <!-- COMO TROCAR AS FOTOS
+                     1. Salve a foto em images/portfolio/ (ex.: cozinha-1.jpg)
+                     2. Troque src="images/imagem_modelo.jpg" por src="images/portfolio/cozinha-1.jpg"
+                     3. Descreva a foto no alt e ajuste a legenda
+                     Para mais trabalhos, copie um bloco <figure> inteiro.
+                     data-categoria define em qual filtro o trabalho aparece -->
+                <div class="galeria" id="galeria" data-aparecer tabindex="0" role="region" aria-label="Galeria de trabalhos">
+
+                    <!-- Trabalho 1 (destaque: use aqui a melhor foto) -->
+                    <figure class="trabalho" data-categoria="cozinhas">
+                        <button type="button"><img src="images/imagem_modelo.jpg" alt="Espaço para foto de cozinha" loading="lazy" width="1000" height="750"></button>
+                        <figcaption>Cozinha, projeto 1</figcaption>
+                    </figure>
+
+                    <!-- Trabalho 2 -->
+                    <figure class="trabalho" data-categoria="quartos">
+                        <button type="button"><img src="images/imagem_modelo.jpg" alt="Espaço para foto de quarto" loading="lazy" width="1000" height="750"></button>
+                        <figcaption>Quarto, projeto 1</figcaption>
+                    </figure>
+
+                    <!-- Trabalho 3 -->
+                    <figure class="trabalho" data-categoria="outros">
+                        <button type="button"><img src="images/imagem_modelo.jpg" alt="Espaço para foto de painel ou sala" loading="lazy" width="1000" height="750"></button>
+                        <figcaption>Sala, projeto 1</figcaption>
+                    </figure>
+
+                    <!-- Trabalho 4 -->
+                    <figure class="trabalho" data-categoria="escritorios">
+                        <button type="button"><img src="images/imagem_modelo.jpg" alt="Espaço para foto de escritório" loading="lazy" width="1000" height="750"></button>
+                        <figcaption>Escritório, projeto 1</figcaption>
+                    </figure>
+
+                    <!-- Trabalho 5 -->
+                    <figure class="trabalho" data-categoria="cozinhas">
+                        <button type="button"><img src="images/imagem_modelo.jpg" alt="Espaço para a segunda foto de cozinha" loading="lazy" width="1000" height="750"></button>
+                        <figcaption>Cozinha, projeto 2</figcaption>
+                    </figure>
+
+                    <!-- Trabalho 6 -->
+                    <figure class="trabalho" data-categoria="quartos">
+                        <button type="button"><img src="images/imagem_modelo.jpg" alt="Espaço para a segunda foto de quarto" loading="lazy" width="1000" height="750"></button>
+                        <figcaption>Quarto, projeto 2</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             6. COMPETÊNCIAS — CONHECIMENTO TÉCNICO
+        ========================================= -->
+        <section class="dividida" id="competencias">
+            <!-- FOTO DE DETALHE: substitua o arquivo images/competencias.jpg -->
+            <div class="dividida__foto">
+                <img src="images/competencias.jpg" alt="Plaina elétrica sobre uma peça de madeira" loading="lazy" width="846" height="657">
+            </div>
+            <div class="dividida__texto" data-aparecer>
+                <p class="rotulo">04 / Conhecimento técnico</p>
+                <h2>Competências profissionais.</h2>
+                <ul class="lista-check lista-check--dupla">
+                    <li><svg><use href="#i-check"/></svg>Estruturas e encaixes</li>
+                    <li><svg><use href="#i-check"/></svg>Materiais e acabamentos</li>
+                    <li><svg><use href="#i-check"/></svg>Ferragens e regulagens</li>
+                    <li><svg><use href="#i-check"/></svg>Móveis planejados</li>
+                    <li><svg><use href="#i-check"/></svg>Ferramentas e medições</li>
+                    <li><svg><use href="#i-check"/></svg>Leitura de projetos</li>
+                    <li><svg><use href="#i-check"/></svg>Nivelamento e alinhamento</li>
+                    <li><svg><use href="#i-check"/></svg>Organização e segurança</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========================================
+             7. EMPRESAS — PARCERIAS E OPORTUNIDADES
+        ========================================= -->
+        <section class="empresas" id="empresas">
+            <div class="container">
+                <div class="empresas__chamada" data-aparecer>
+                    <div>
+                        <p class="rotulo">05 / Empresas parceiras</p>
+                        <h2>Um parceiro técnico para a sua empresa.</h2>
+                    </div>
+                    <div>
+                        <p>Com 15 anos de experiência em marcenaria e montagem, atuo como profissional autônomo em parcerias, serviços por demanda e oportunidades de contratação.</p>
+                        <div class="empresas__acoes">
+                            <a class="botao botao--grafite" href="#agendamento" data-servico="Oportunidade para empresas">Conversar sobre oportunidades <svg><use href="#i-seta"/></svg></a>
+                            <!-- CURRÍCULO: defina o arquivo no início de js/script.js -->
+                            <a class="botao botao--contorno-escuro" id="curriculo" href="https://wa.me/5541998966884" target="_blank" rel="noopener"><svg><use href="#i-baixar"/></svg> Baixar currículo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Público empresarial — fotos: substitua os arquivos em images/empresas/ (verticais) -->
+                <h3 class="empresas__subtitulo" data-aparecer>Público empresarial</h3>
+                <ul class="publico">
+                    <li data-aparecer>
+                        <img src="images/empresas/marcenarias.jpg" alt="" loading="lazy" width="560" height="785">
+                        <div><h4>Marcenarias</h4><p>Montagem e execução de mobiliários.</p></div>
+                    </li>
+                    <li data-aparecer>
+                        <img src="images/empresas/planejados.jpg" alt="" loading="lazy" width="560" height="785">
+                        <div><h4>Lojas de móveis planejados</h4><p>Montagem e instalação de móveis.</p></div>
+                    </li>
+                    <li data-aparecer>
+                        <img src="images/empresas/lojas.jpg" alt="" loading="lazy" width="560" height="785">
+                        <div><h4>Lojas de móveis</h4><p>Serviços de montagem e assistência.</p></div>
+                    </li>
+                    <li data-aparecer>
+                        <img src="images/empresas/escritorios.jpg" alt="" loading="lazy" width="560" height="785">
+                        <div><h4>Empresas e escritórios</h4><p>Montagem de mobiliário corporativo.</p></div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========================================
+             8. DIFERENCIAIS — POR QUE ME CONTRATAR
+        ========================================= -->
+        <section class="diferenciais" id="diferenciais">
+            <div class="container" data-aparecer>
+                <div>
+                    <p class="rotulo">06 / Diferenciais</p>
+                    <h2>Por que me contratar?</h2>
+                </div>
+                <ul>
+                    <li><svg><use href="#i-alvo"/></svg>Precisão <br>na execução</li>
+                    <li><svg><use href="#i-acabamento"/></svg>Acabamento <br>de qualidade</li>
+                    <li><svg><use href="#i-relogio"/></svg>Pontualidade</li>
+                    <li><svg><use href="#i-maos"/></svg>Responsabilidade</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========================================
+             9. AGENDAMENTO — PEDIDO DE VISITA E CONTATO
+        ========================================= -->
+        <section class="agendamento" id="agendamento">
+            <div class="container">
+
+                <!-- Dados de contato (editar no início de js/script.js) -->
+                <div class="agendamento__info" id="contato" data-aparecer>
+                    <p class="rotulo">07 / Agendamento</p>
+                    <h2>Solicite um orçamento ou agende uma visita técnica.</h2>
+                    <p>Informe o serviço, o local e a melhor data. Com fotos e medidas do móvel, a avaliação fica mais precisa. O orçamento e o horário são confirmados diretamente comigo pelo WhatsApp.</p>
+                    <ul class="contatos">
+                        <li><svg><use href="#i-telefone"/></svg><a data-link="whatsapp" href="https://wa.me/5541998966884" target="_blank" rel="noopener"><span data-info="telefone">(41) 99896-6884</span></a></li>
+                        <li><svg><use href="#i-local"/></svg><span data-info="cidade">Florianópolis, São José e Palhoça</span></li>
+                        <!-- O e-mail só aparece quando for preenchido em js/script.js -->
+                        <li hidden><svg><use href="#i-email"/></svg><a data-link="email" href="#contato"><span data-info="email"></span></a></li>
+                    </ul>
+
+                    <!-- Como funciona o atendimento -->
+                    <ol class="passos">
+                        <li><strong>Você envia o pedido</strong> Com o serviço, o local e a melhor data.</li>
+                        <li><strong>Eu avalio e respondo</strong> Orçamento e horário combinados pelo WhatsApp.</li>
+                        <li><strong>O serviço é realizado</strong> No dia marcado, com tudo conferido ao final.</li>
+                    </ol>
+                </div>
+
+                <!-- Formulário: monta a mensagem e abre o WhatsApp -->
+                <form class="formulario" id="form-agendamento" data-aparecer>
+                    <div class="formulario__topo">
+                        <h3>Dados do atendimento</h3>
+                        <p>Conte o essencial. Os detalhes a gente acerta na conversa.</p>
+                    </div>
+
+                    <!-- Nome -->
+                    <div class="campo">
+                        <label for="nome">Seu nome ou da empresa</label>
+                        <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Mariana Souza" required>
+                    </div>
+
+                    <!-- Serviço: o value deve ser igual ao data-servico dos cartões -->
+                    <fieldset class="campo opcoes">
+                        <legend>De qual serviço você precisa?</legend>
+                        <label><input type="radio" name="servico" value="Montagem de móveis" required><span>Montagem de móveis</span></label>
+                        <label><input type="radio" name="servico" value="Desmontagem e remontagem"><span>Desmontagem e remontagem</span></label>
+                        <label><input type="radio" name="servico" value="Instalação de móveis"><span>Instalação de móveis</span></label>
+                        <label><input type="radio" name="servico" value="Marcenaria"><span>Marcenaria</span></label>
+                        <label><input type="radio" name="servico" value="Ajustes e reparos"><span>Ajustes e reparos</span></label>
+                        <label><input type="radio" name="servico" value="Mobiliário comercial"><span>Mobiliário comercial</span></label>
+                        <label><input type="radio" name="servico" value="Oportunidade para empresas"><span>Oportunidade para empresas</span></label>
+                        <label><input type="radio" name="servico" value="Ainda não sei"><span>Ainda não sei</span></label>
+                    </fieldset>
+
+                    <!-- Local e data -->
+                    <div class="campo campo--meio">
+                        <label for="local">Bairro e cidade</label>
+                        <input id="local" name="local" type="text" autocomplete="address-level2" placeholder="Ex.: Campinas, São José" required>
+                    </div>
+                    <div class="campo campo--meio">
+                        <label for="data">Melhor dia</label>
+                        <input id="data" name="data" type="date" required>
+                    </div>
+
+                    <!-- Período -->
+                    <fieldset class="campo periodo">
+                        <legend>Período de preferência</legend>
+                        <div>
+                            <label><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
+                            <label><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+                            <label><input type="radio" name="periodo" value="Flexível" checked><span>Flexível</span></label>
+                        </div>
+                    </fieldset>
+
+                    <!-- Detalhes -->
+                    <div class="campo">
+                        <label for="mensagem">Conte um pouco mais <small>(opcional)</small></label>
+                        <textarea id="mensagem" name="mensagem" rows="2" placeholder="Ex.: guarda-roupa de 6 portas, novo, ainda na caixa"></textarea>
+                    </div>
+
+                    <button class="botao" type="submit"><svg><use href="#i-whatsapp"/></svg> Enviar pelo WhatsApp</button>
+                    <p class="formulario__nota">O horário fica marcado depois da confirmação. Nenhum dado é guardado neste site.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================
+         RODAPÉ
+    ========================================= -->
+    <footer class="rodape">
+        <div class="container">
+            <p class="nome">Giovani Moreira <small>Montagem de Móveis | Marcenaria</small></p>
+            <nav aria-label="Rodapé">
+                <a href="#inicio">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#portfolio">Portfólio</a>
+                <a href="#contato">Contato</a>
+                <!-- REDES SOCIAIS: ative quando tiver o perfil
+                <a href="https://www.instagram.com/PERFIL" target="_blank" rel="noopener">Instagram</a> -->
+            </nav>
+            <p>&copy; <span id="ano">2026</span> Todos os direitos reservados.</p>
+        </div>
+        <p class="rodape__credito">Desenvolvido por Nathalia Rocha</p>
+    </footer>
+
+    <!-- ========================================
+         ELEMENTO FIXO — BOTÃO DO WHATSAPP
+    ========================================= -->
+    <a class="whatsapp" data-link="whatsapp" href="https://wa.me/5541998966884" target="_blank" rel="noopener"><img src="images/whatsapp.svg" alt="Falar pelo WhatsApp" width="60" height="60"></a>
+
+    <!-- ========================================
+         JANELA — FOTO AMPLIADA DO PORTFÓLIO
+    ========================================= -->
+    <dialog class="ampliada" id="ampliada" aria-label="Foto ampliada">
+        <button type="button" id="ampliada-fechar">Fechar</button>
+        <img src="images/imagem_modelo.jpg" alt="" loading="lazy">
+        <p></p>
+    </dialog>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>

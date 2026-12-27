@@ -1,0 +1,567 @@
+/* ========================================
+   CORES, FONTES E MEDIDAS
+======================================== */
+:root {
+    --grafite: #1B1B1B;
+    --preto-suave: #242424;
+    --off-white: #F8F3ED;
+    --areia: #F1E7DC;
+    --caramelo: #B47B50;
+    --caramelo-claro: #C99468;
+    --madeira-clara: #D8B18E;
+    --nogueira: #8A5530;          /* caramelo escuro, para textos em fundo claro */
+    --texto: #4A423B;
+    --texto-claro: #CFC7BF;
+    --linha: #DDD0C2;
+    --linha-escura: rgb(216 177 142 / .2);
+
+    /* Uma só família: títulos leves (300), textos regulares (400), destaques médios (500) */
+    --titulo: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --corpo: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+
+    --container: 1200px;
+    --margem: max(24px, calc((100vw - var(--container)) / 2));
+    --espaco: clamp(80px, 10.5vw, 152px);
+    --raio: 6px;
+    --transicao: .3s ease;
+}
+
+/* ========================================
+   BASE
+======================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--off-white);
+    color: var(--texto);
+    font: 400 1.0625rem/1.7 var(--corpo);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+svg { display: block; flex-shrink: 0; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.icones { position: absolute; width: 0; height: 0; }
+
+h1, h2, .nome { font-family: var(--titulo); font-weight: 300; letter-spacing: -.03em; color: var(--grafite); }
+strong, b { font-weight: 500; }
+h1, h2, h3, h4, .formulario__nota { text-wrap: balance; }
+p { text-wrap: pretty; }
+h2 { font-size: clamp(2.125rem, 3.7vw, 3.25rem); line-height: 1.1; }
+
+:focus-visible { outline: 3px solid var(--caramelo); outline-offset: 3px; }
+::selection { background: var(--caramelo); color: #fff; }
+
+.container { width: min(var(--container), 100% - 48px); margin-inline: auto; }
+
+.pular { position: fixed; left: 16px; top: -80px; z-index: 200; padding: 12px 18px; background: var(--off-white); color: var(--grafite); }
+.pular:focus { top: 12px; }
+
+/* ========================================
+   RÓTULOS, BOTÕES E LISTAS
+======================================== */
+.rotulo {
+    display: flex; align-items: center; gap: 18px;
+    margin-bottom: 18px;
+    font-size: .8125rem; font-weight: 500; line-height: 1.4;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--nogueira);
+}
+.rotulo::after { content: ""; width: 52px; height: 1px; background: currentColor; opacity: .55; }
+
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 54px; padding: 14px 28px;
+    background: var(--caramelo); color: var(--grafite);
+    border: 0; border-radius: var(--raio);
+    font-weight: 500; font-size: 1rem; line-height: 1.2; text-decoration: none;
+    cursor: pointer; transition: background-color var(--transicao);
+}
+.botao:hover { background: var(--caramelo-claro); }
+.botao svg { width: 20px; height: 20px; stroke-width: 2; transition: transform var(--transicao); }
+.botao--grafite { background: var(--grafite); color: var(--off-white); }
+.botao--grafite:hover { background: #38322D; }
+.botao--grafite:focus-visible, .botao--contorno-escuro:focus-visible { outline-color: var(--grafite); }
+
+/* Botões secundários */
+.botao--contorno { background: rgb(27 27 27 / .35); color: #fff; box-shadow: inset 0 0 0 1px var(--caramelo-claro); }
+.botao--contorno:hover { background: #fff; color: var(--grafite); }
+.botao--contorno-escuro { background: transparent; color: var(--grafite); box-shadow: inset 0 0 0 1.5px var(--grafite); }
+.botao--contorno-escuro:hover { background: var(--off-white); }
+
+/* Efeito do mouse em todos os botões: crescem e ganham sombra */
+.botao, .filtros button, .menu-botao, .ampliada button {
+    transition: transform var(--transicao), box-shadow var(--transicao), background-color var(--transicao), color var(--transicao), border-color var(--transicao);
+}
+@media (hover: hover) {
+    .botao:hover, .filtros button:hover, .menu-botao:hover, .ampliada button:hover {
+        transform: scale(1.04);
+        box-shadow: 0 14px 30px rgb(15 12 10 / .28);
+    }
+}
+.botao:active { transform: scale(.98); }
+
+.lista-check { display: grid; gap: 14px; margin-top: 30px; font-weight: 500; color: var(--grafite); }
+.lista-check li { display: flex; align-items: center; gap: 14px; line-height: 1.4; }
+.lista-check svg { width: 20px; height: 20px; }
+.lista-check--dupla { grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+
+/* Topo das seções: título à esquerda, apoio à direita */
+.topo { display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: 24px 64px; align-items: end; margin-bottom: clamp(36px, 4vw, 56px); }
+
+/* ========================================
+   EFEITO — SEÇÕES APARECEM NA ROLAGEM
+======================================== */
+.com-js [data-aparecer] { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--atraso, 0s); }
+.com-js [data-aparecer].visivel { opacity: 1; transform: none; }
+
+/* ========================================
+   CABEÇALHO — MENU FLUTUANTE
+======================================== */
+.cabecalho {
+    position: fixed; top: 10px; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    width: calc(100% - 24px); max-width: 1400px; margin: 0 auto; padding: 14px 16px 14px 40px;
+    background: var(--preto-suave); color: var(--off-white);
+    border-radius: 16px;
+    box-shadow: 0 0 0 1px var(--linha-escura), 0 12px 30px rgb(15 12 10 / .28);
+    transition: transform .4s ease, padding .4s ease, background-color .4s ease;
+}
+/* Ao rolar para baixo: sobe um pouco, afina e fica levemente transparente */
+.cabecalho.rolando {
+    transform: translateY(-5px); padding-block: 8px;
+    background: rgb(36 36 36 / .82);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.nome { color: var(--off-white); font-weight: 400; font-size: 1.5rem; line-height: 1.1; text-decoration: none; }
+.nome small { display: block; margin-top: 5px; font: 500 .75rem/1.2 var(--corpo); letter-spacing: .04em; color: var(--madeira-clara); white-space: nowrap; }
+
+.menu { display: flex; align-items: center; gap: 32px; }
+.menu a:not(.botao) {
+    position: relative; padding-block: 10px;
+    font-size: .9375rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+    transition: color var(--transicao);
+}
+.menu a:not(.botao)::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px;
+    background: var(--caramelo); transform: scaleX(0); transform-origin: left; transition: transform var(--transicao);
+}
+.menu a:not(.botao):hover { color: var(--madeira-clara); }
+.menu a.ativo::after { transform: scaleX(1); }
+.menu .botao { min-height: 48px; padding: 12px 24px; font-size: .9375rem; }
+
+.menu-botao { display: none; position: relative; flex-shrink: 0; width: 46px; height: 46px; background: transparent; border: 1px solid var(--caramelo); border-radius: 50%; cursor: pointer; }
+.menu-botao span { position: absolute; left: 50%; width: 18px; height: 2px; background: var(--off-white); border-radius: 2px; transform: translateX(-50%); transition: transform var(--transicao), opacity var(--transicao), top var(--transicao); }
+.menu-botao span:nth-child(1) { top: 15px; }
+.menu-botao span:nth-child(2) { top: 21px; }
+.menu-botao span:nth-child(3) { top: 27px; }
+.menu-aberto .menu-botao span:nth-child(1) { top: 21px; transform: translateX(-50%) rotate(45deg); }
+.menu-aberto .menu-botao span:nth-child(2) { opacity: 0; }
+.menu-aberto .menu-botao span:nth-child(3) { top: 21px; transform: translateX(-50%) rotate(-45deg); }
+
+/* ========================================
+   1. HERO — APRESENTAÇÃO PRINCIPAL
+======================================== */
+.hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; align-items: center;
+    min-height: clamp(640px, 92svh, 860px); padding: 140px 0 72px;
+    background: var(--grafite);
+}
+.hero__foto { position: absolute; z-index: -1; inset: 76px 0 0 auto; width: 64%; }
+.hero__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: saturate(.78) brightness(.92); }
+/* Transição suave entre o grafite e a foto */
+.hero__foto { --mascara: linear-gradient(90deg, transparent, rgb(0 0 0 / .14) 17%, rgb(0 0 0 / .7) 40%, #000 62%); -webkit-mask-image: var(--mascara); mask-image: var(--mascara); }
+.hero__texto { max-width: 660px; }
+.hero .rotulo { color: var(--caramelo-claro); }
+.hero h1 { color: #fff; font-size: clamp(2.75rem, 5.6vw, 4.875rem); line-height: 1.02; letter-spacing: -.04em; }
+.hero h1 span { color: var(--caramelo-claro); }
+.hero__apoio { max-width: 31em; margin-top: 24px; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); color: #E4DDD6; }
+/* A foto chega devagar quando a página abre */
+.hero__foto img { animation: aproximar 2.4s cubic-bezier(.16, .8, .24, 1) backwards; }
+@keyframes aproximar { from { transform: scale(1.07); } }
+.hero__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; margin-top: 38px; }
+
+/* ========================================
+   2. AUTORIDADE — FAIXA DE CONFIANÇA
+======================================== */
+.autoridade ul { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 40px; }
+.autoridade li { display: flex; align-items: center; justify-content: center; gap: 20px; line-height: 1.45; }
+.autoridade li + li { border-left: 1px solid var(--linha); }
+.autoridade strong { display: block; font-size: 1.125rem; color: var(--grafite); }
+.autoridade svg { width: 44px; height: 44px; stroke-width: 1.1; color: var(--nogueira); }
+.autoridade__numero { font: 300 3.5rem/1 var(--titulo); letter-spacing: -.03em; color: var(--nogueira); }
+.autoridade__numero + span { max-width: 7em; }
+
+/* ========================================
+   3. SOBRE — QUEM É O GIOVANI
+======================================== */
+.sobre { padding-block: var(--espaco); background: var(--areia); }
+.sobre .container { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(48px, 8vw, 112px); align-items: center; }
+.sobre__foto { position: relative; margin: 0 0 22px 22px; }
+/* Moldura fina deslocada atrás da foto */
+.sobre__foto::before { content: ""; position: absolute; inset: 22px 22px -22px -22px; border: 1px solid var(--caramelo); border-radius: var(--raio); }
+.sobre__foto img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); filter: saturate(.85); }
+.sobre__selo {
+    position: absolute; right: -28px; bottom: 36px;
+    display: flex; align-items: center; gap: 16px; max-width: 250px; padding: 18px 24px;
+    background: var(--grafite); color: var(--off-white); border-radius: var(--raio);
+    font-size: .9375rem; font-weight: 500; line-height: 1.4;
+    box-shadow: 0 16px 36px rgb(15 12 10 / .28);
+}
+.sobre__selo b { font: 300 3.25rem/1 var(--titulo); letter-spacing: -.03em; color: var(--caramelo-claro); }
+.sobre__texto > p:not(.rotulo) { max-width: 35em; margin-top: 18px; }
+.sobre__texto > .sobre__destaque { margin-top: 24px; font: 400 clamp(1.1875rem, 1.7vw, 1.375rem)/1.45 var(--titulo); color: var(--nogueira); }
+.sobre__pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 38px; padding-top: 28px; border-top: 1px solid #D5C3B0; font-size: .9375rem; line-height: 1.5; }
+.sobre__pilares strong { display: block; margin-bottom: 4px; font-size: 1.0625rem; color: var(--grafite); }
+
+/* ========================================
+   6. COMPETÊNCIAS — FOTO + TEXTO
+======================================== */
+.dividida { display: grid; grid-template-columns: 1fr 1fr; background: var(--areia); }
+.dividida__foto { position: relative; min-height: clamp(440px, 42vw, 620px); overflow: hidden; }
+.dividida__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: saturate(.85); }
+.dividida__texto { align-self: center; padding: 64px var(--margem) 64px clamp(40px, 6vw, 88px); }
+
+/* ========================================
+   4. SERVIÇOS — O QUE O GIOVANI FAZ
+======================================== */
+.servicos { padding-block: var(--espaco); }
+.servicos__grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.servicos__grade li { display: grid; }
+.cartao {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: #FFFDFA; border-radius: var(--raio); text-decoration: none;
+    box-shadow: 0 0 0 1px rgb(116 76 44 / .1);
+    transition: box-shadow var(--transicao);
+}
+.cartao:hover { box-shadow: 0 0 0 1px rgb(116 76 44 / .1), 0 24px 48px rgb(74 50 30 / .14); }
+.cartao img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: saturate(.85); transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.cartao:hover img { transform: scale(1.04); }
+.cartao h3 { position: relative; background: #FFFDFA; padding: 26px 26px 0; font: 400 1.375rem/1.25 var(--titulo); letter-spacing: -.02em; color: var(--grafite); }
+.cartao p { padding: 8px 26px 20px; font-size: 1rem; line-height: 1.55; }
+.cartao__acao { display: flex; align-items: center; gap: 10px; margin: auto 26px 0; padding-block: 16px 20px; border-top: 1px solid var(--linha); font-size: .9375rem; font-weight: 500; color: var(--nogueira); }
+.cartao__acao svg { width: 18px; height: 18px; stroke-width: 2; transition: transform var(--transicao); }
+.cartao:hover .cartao__acao svg { transform: translateX(6px); }
+
+/* ========================================
+   5. PORTFÓLIO — TRABALHOS REALIZADOS
+======================================== */
+.portfolio { padding-block: var(--espaco); background: var(--grafite); color: var(--texto-claro); }
+.portfolio .topo { grid-template-columns: 1fr auto; }
+.portfolio h2 { color: #fff; }
+.portfolio .rotulo { color: var(--caramelo-claro); }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtros button {
+    min-height: 44px; padding: 8px 16px;
+    background: transparent; border: 1px solid #5A514A; border-radius: var(--raio);
+    font-size: .9375rem; font-weight: 500; color: var(--off-white); cursor: pointer;
+}
+.filtros button:hover { border-color: var(--caramelo); }
+.filtros button[aria-pressed="true"] { background: var(--caramelo); border-color: var(--caramelo); color: var(--grafite); }
+
+/* Mosaico: um trabalho em destaque e cinco ao redor */
+.galeria { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(230px, 24vw, 320px); gap: 24px; }
+.trabalho { display: flex; flex-direction: column; min-width: 0; }
+.trabalho:first-child { grid-area: span 2 / span 2; }
+.galeria.filtrada { grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(280px, 34vw, 440px); }
+.galeria.filtrada .trabalho { grid-area: auto; }
+.trabalho[hidden] { display: none; }
+.trabalho button { display: block; width: 100%; flex: 1; min-height: 0; padding: 0; border: 0; border-radius: var(--raio); background: #2B2724; overflow: hidden; cursor: zoom-in; }
+.trabalho img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.trabalho button:hover img { transform: scale(1.03); }
+.trabalho figcaption { padding-top: 12px; font-size: .9375rem; font-weight: 500; color: var(--off-white); }
+
+/* ========================================
+   JANELA — FOTO AMPLIADA DO PORTFÓLIO
+======================================== */
+.ampliada { max-width: min(1100px, 94vw); max-height: 94vh; padding: 16px; border: 0; border-radius: 16px; background: var(--off-white); }
+.ampliada::backdrop { background: rgb(18 15 13 / .88); }
+.ampliada img { width: auto; max-height: calc(94vh - 140px); margin-inline: auto; border-radius: 6px; }
+.ampliada p { padding-top: 12px; font-weight: 500; color: var(--grafite); }
+.ampliada button { display: block; margin: 0 0 12px auto; min-height: 44px; padding: 8px 18px; background: var(--grafite); color: var(--off-white); border: 0; border-radius: var(--raio); font-weight: 500; cursor: pointer; }
+
+/* ========================================
+   7. EMPRESAS — PARCERIAS E OPORTUNIDADES
+======================================== */
+.empresas { padding-block: var(--espaco); background: var(--madeira-clara); }
+.empresas .rotulo { color: #6A3E1D; }
+.empresas__chamada { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(40px, 6vw, 88px); align-items: end; }
+.empresas__chamada p:not(.rotulo) { color: #33271D; }
+.empresas__acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.empresas__acoes .botao { padding-inline: 22px; }
+.empresas__subtitulo { display: flex; align-items: center; gap: 24px; margin: clamp(48px, 5vw, 72px) 0 28px; font: 400 1.5rem/1.2 var(--titulo); color: var(--grafite); }
+.empresas__subtitulo::after { content: ""; flex: 1; height: 1px; background: #A67B55; }
+
+/* Público empresarial: quatro fotos verticais com legenda */
+.publico { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.publico li { position: relative; overflow: hidden; display: flex; align-items: flex-end; aspect-ratio: 5 / 7; border-radius: var(--raio); background: var(--grafite); }
+.publico img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.publico li:hover img { transform: scale(1.05); }
+.publico li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(20 16 13 / .94) 0, rgb(20 16 13 / .78) 28%, transparent 62%); }
+.publico div { position: relative; z-index: 1; padding: 24px; }
+.publico h4 { margin: 0; font: 400 1.3125rem/1.2 var(--titulo); color: #fff; }
+.publico p { margin-top: 8px; font-size: .9375rem; line-height: 1.5; color: #E4DDD6; }
+
+/* ========================================
+   8. DIFERENCIAIS — POR QUE ME CONTRATAR
+======================================== */
+.diferenciais .container { display: grid; grid-template-columns: 4fr 9fr; gap: clamp(36px, 5vw, 72px); align-items: center; padding-block: clamp(56px, 6vw, 84px); }
+.diferenciais h2 { font-size: clamp(1.8rem, 2.6vw, 2.25rem); }
+.diferenciais ul { display: grid; grid-template-columns: repeat(4, 1fr); }
+.diferenciais li { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 6px 10px; border-left: 1px solid var(--linha); text-align: center; font-weight: 500; line-height: 1.4; color: var(--grafite); }
+.diferenciais svg { width: 38px; height: 38px; stroke-width: 1.1; color: var(--nogueira); }
+
+/* ========================================
+   9. AGENDAMENTO — PEDIDO DE VISITA E CONTATO
+======================================== */
+.agendamento { padding-block: var(--espaco); background: var(--grafite) url("../images/aneis.svg") calc(50% - 620px) 60% / 1200px no-repeat; color: var(--texto-claro); }
+.agendamento .container { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+.agendamento .rotulo { color: var(--caramelo-claro); }
+.agendamento h2 { color: #fff; }
+.agendamento__info > p:not(.rotulo) { max-width: 31em; margin-top: 22px; }
+.contatos { margin-top: 40px; }
+.contatos li { display: flex; align-items: center; gap: 18px; padding-block: 17px; border-top: 1px solid var(--linha-escura); font-weight: 500; color: #fff; overflow-wrap: anywhere; }
+.contatos li[hidden] { display: none; }
+.contatos svg { color: var(--caramelo-claro); }
+.contatos a { text-decoration: none; }
+.contatos a:hover { color: var(--madeira-clara); }
+
+/* Como funciona: três passos numerados */
+.passos { margin: 44px 0 0; padding: 0; list-style: none; counter-reset: passo; }
+.passos li { position: relative; counter-increment: passo; padding: 0 0 26px 58px; font-size: 1rem; line-height: 1.55; }
+.passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--caramelo); border-radius: 50%; font-size: .9375rem; color: var(--caramelo-claro); }
+.passos li:not(:last-child)::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 6px; width: 1px; background: var(--linha-escura); }
+.passos li:last-child { padding-bottom: 0; }
+.passos strong { display: block; color: #fff; }
+
+/* ========================================
+   9. AGENDAMENTO — FORMULÁRIO
+======================================== */
+.formulario {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 34px 32px;
+    padding: clamp(28px, 4.2vw, 56px);
+    background: #FCF9F5; color: var(--texto); border-radius: 16px;
+    box-shadow: 0 40px 80px rgb(0 0 0 / .35);
+}
+.formulario__topo { grid-column: 1 / -1; padding-bottom: 28px; border-bottom: 1px solid var(--linha); }
+.formulario h3 { font: 300 clamp(1.75rem, 2.6vw, 2.25rem)/1.15 var(--titulo); letter-spacing: -.03em; color: var(--grafite); }
+.formulario__topo p { margin-top: 10px; }
+
+.campo { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 0; border: 0; }
+.campo--meio { grid-column: auto; }
+.campo > label, .campo legend { display: block; margin-bottom: 4px; padding: 0; font-size: 1rem; font-weight: 500; line-height: 1.4; color: var(--grafite); }
+.campo small { font-size: .875rem; font-weight: 400; color: #6E635A; }
+
+/* Campos de linha fina, que ganha cor ao preencher */
+.campo input:not([type="radio"]), .campo textarea {
+    display: block; width: 100%; min-width: 0; min-height: 50px; padding: 10px 0;
+    background: linear-gradient(var(--caramelo), var(--caramelo)) left bottom / 0 2px no-repeat;
+    border: 0; border-bottom: 1px solid #A8968A; border-radius: 0;
+    font-size: 1.125rem; line-height: 1.5; color: var(--grafite);
+    transition: background-size .45s ease, border-color var(--transicao);
+}
+.campo input:not([type="radio"]):hover, .campo textarea:hover { border-color: var(--grafite); }
+.campo input:not([type="radio"]):focus, .campo textarea:focus { outline: 0; border-color: var(--caramelo); background-size: 100% 2px; }
+.campo textarea { resize: vertical; }
+
+/* Exemplos em texto levemente transparente */
+.campo ::placeholder { color: rgb(27 27 27 / .6); font-weight: 300; opacity: 1; }
+.campo input[type="date"]:invalid { color: rgb(27 27 27 / .6); font-weight: 300; }
+
+/* Serviços e período: opções de toque */
+.opcoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.opcoes legend, .periodo legend { margin-bottom: 14px; }
+.opcoes label, .periodo label { position: relative; cursor: pointer; }
+.opcoes input, .periodo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcoes span, .periodo span {
+    display: block; padding: 10px 18px; border-radius: 999px;
+    font-size: 1rem; line-height: 1.5; color: var(--grafite); text-align: center;
+    transition: transform var(--transicao), box-shadow var(--transicao), background-color var(--transicao), color var(--transicao);
+}
+.opcoes span { box-shadow: inset 0 0 0 1px #CDBCAB; }
+.opcoes input:checked + span { background: var(--grafite); color: #fff; box-shadow: none; }
+.periodo div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: var(--areia); border-radius: 999px; }
+.periodo input:checked + span { background: #fff; box-shadow: 0 2px 8px rgb(74 50 30 / .16); font-weight: 500; }
+.opcoes input:focus-visible + span, .periodo input:focus-visible + span { outline: 3px solid var(--caramelo); outline-offset: 2px; }
+@media (hover: hover) {
+    .opcoes label:hover input:not(:checked) + span { background: var(--areia); transform: scale(1.03); box-shadow: inset 0 0 0 1px var(--caramelo), 0 8px 18px rgb(74 50 30 / .12); }
+}
+
+.formulario .botao, .formulario__nota { grid-column: 1 / -1; }
+.formulario .botao { min-height: 60px; font-size: 1.0625rem; }
+@media (hover: hover) { .formulario .botao:hover { transform: scale(1.02); } }
+.formulario .botao svg { width: 24px; height: 24px; }
+.formulario__nota { margin-top: -14px; font-size: .9375rem; line-height: 1.5; text-align: center; }
+
+/* ========================================
+   RODAPÉ
+======================================== */
+.rodape { background: var(--grafite); color: var(--texto-claro); font-size: .9375rem; border-top: 1px solid var(--linha-escura); }
+.rodape .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding-block: 40px; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.rodape nav a { padding-block: 10px; text-decoration: none; }
+.rodape nav a:hover { color: var(--madeira-clara); }
+.rodape__credito { padding: 18px 90px; border-top: 1px solid var(--linha-escura); font-size: .875rem; text-align: center; }
+
+/* ========================================
+   ELEMENTO FIXO — BOTÃO DO WHATSAPP
+======================================== */
+.whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 60px; height: 60px; border-radius: 50%; box-shadow: 0 6px 18px rgb(15 12 10 / .3); transition: transform var(--transicao), box-shadow var(--transicao), filter var(--transicao); }
+.whatsapp img { width: 100%; height: 100%; }
+/* Cresce e brilha ao passar o mouse */
+.whatsapp:hover, .whatsapp:focus-visible { transform: scale(1.16); filter: brightness(1.08); box-shadow: 0 0 0 7px rgb(37 211 102 / .24), 0 0 34px 8px rgb(37 211 102 / .65); }
+
+/* ========================================
+   RESPONSIVO — TABLET (até 1024px)
+======================================== */
+@media (max-width: 1024px) {
+    .cabecalho { padding: 12px 14px 12px 24px; }
+    .menu-botao { display: block; }
+    .menu {
+        position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        padding: 10px 20px 20px; background: var(--preto-suave); border-radius: 20px;
+        box-shadow: 0 0 0 1px var(--linha-escura), 0 18px 35px rgb(15 12 10 / .4);
+        max-height: calc(100svh - 100px); overflow-y: auto;
+        opacity: 0; visibility: hidden; transform: translateY(-8px);
+        transition: opacity var(--transicao), transform var(--transicao), visibility var(--transicao);
+    }
+    .menu-aberto .menu { opacity: 1; visibility: visible; transform: none; }
+    .menu a:not(.botao) { padding: 14px 4px; font-size: 1rem; border-bottom: 1px solid var(--linha-escura); }
+    .menu a:not(.botao)::after { display: none; }
+    .menu a.ativo { color: var(--madeira-clara); }
+    .menu .botao { margin-top: 18px; min-height: 52px; font-size: 1rem; }
+
+    .hero { min-height: clamp(600px, 74svh, 760px); }
+    .hero__texto { max-width: max(390px, 48vw); }
+    .hero__foto { width: 60%; }
+
+    .diferenciais .container { grid-template-columns: 1fr; }
+    .sobre .container { gap: 56px; }
+    .sobre__pilares { grid-template-columns: 1fr; gap: 14px; }
+    .portfolio .topo { grid-template-columns: 1fr; }
+    .publico { grid-template-columns: 1fr 1fr; }
+    .publico li { aspect-ratio: 4 / 3.4; }
+    .lista-check--dupla { grid-template-columns: 1fr; }
+    .diferenciais li:first-child { border-left: 0; }
+    .agendamento .container { gap: 36px; }
+}
+
+/* ========================================
+   RESPONSIVO — TABLET EM PÉ (até 860px)
+======================================== */
+@media (max-width: 860px) {
+    .servicos__grade { grid-template-columns: 1fr 1fr; }
+    .topo, .empresas__chamada { grid-template-columns: 1fr; gap: 18px; }
+    .agendamento .container { grid-template-columns: 1fr; gap: 52px; }
+}
+@media (max-width: 1024px) and (min-width: 861px) {
+    .agendamento .container { grid-template-columns: 2fr 3fr; }
+    .formulario { padding: 32px; }
+}
+
+/* ========================================
+   RESPONSIVO — CELULAR (até 700px)
+======================================== */
+@media (max-width: 700px) {
+    body { font-size: 1rem; }
+    .container { width: calc(100% - 40px); }
+    .cabecalho { padding: 10px 12px 10px 18px; border-radius: 18px; }
+    .nome { font-size: 1.3125rem; }
+
+    /* Texto primeiro, foto logo abaixo */
+    .hero { display: block; min-height: 0; padding: 128px 0 0; }
+    .hero__texto { max-width: none; }
+    .hero__foto { position: relative; inset: auto; width: 100%; margin-top: 20px; }
+    .hero__foto img { aspect-ratio: 1 / 1; }
+    .hero__foto { --mascara: linear-gradient(180deg, transparent, rgb(0 0 0 / .6) 22%, #000 45%); }
+    .hero .rotulo { letter-spacing: .08em; }
+    .hero .rotulo::after { display: none; }
+    .hero { display: flex; flex-direction: column; align-items: stretch; }
+    .hero .container { order: -1; }
+
+    .autoridade ul { grid-template-columns: 1fr; padding-block: 12px; }
+    .autoridade li { justify-content: flex-start; gap: 18px; padding-block: 18px; }
+    .autoridade li + li { border-left: 0; border-top: 1px solid var(--linha); }
+    .autoridade svg, .autoridade__numero { width: 64px; }
+    .autoridade svg { height: 40px; }
+    .autoridade__numero { font-size: 2.5rem; text-align: center; }
+    .autoridade__numero + span { max-width: none; }
+
+    .sobre .container { grid-template-columns: 1fr; gap: 60px; }
+    .sobre__foto { margin: 0 14px 14px; }
+    .sobre__foto::before { inset: 14px 14px -14px -14px; }
+    .sobre__foto img { aspect-ratio: 1 / 1.1; }
+    .sobre__selo { right: -14px; bottom: 24px; padding: 14px 18px; }
+    .sobre__selo b { font-size: 2.75rem; }
+
+    .dividida { grid-template-columns: 1fr; }
+    .dividida__foto { min-height: 0; aspect-ratio: 5 / 4; }
+    .dividida__texto { padding: 48px 20px 56px; }
+
+    .servicos__grade { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .cartao h3 { padding: 16px 14px 0; font-size: 1.125rem; }
+    .cartao p { padding: 6px 14px 14px; font-size: .9063rem; }
+    .cartao__acao { margin-inline: 14px; padding-block: 12px 14px; }
+
+    /* Portfólio desliza para o lado, deixando a página mais curta */
+    .portfolio { overflow: hidden; }
+    .galeria { display: flex; gap: 14px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+    .galeria::-webkit-scrollbar { display: none; }
+    .trabalho { flex: 0 0 84%; scroll-snap-align: start; }
+    .trabalho button { flex: none; aspect-ratio: 4 / 3; }
+    .filtros { gap: 6px; }
+    .filtros button { padding-inline: 13px; }
+
+    .empresas__acoes .botao, .hero__acoes .botao { width: 100%; }
+    .publico { gap: 14px; }
+    .publico li { aspect-ratio: 3 / 4.4; }
+    .publico div { padding: 16px 14px; }
+    .publico h4 { font-size: 1.125rem; }
+    .publico p { margin-top: 6px; font-size: .875rem; }
+
+    .diferenciais ul { grid-template-columns: 1fr 1fr; gap: 32px 0; }
+    .diferenciais li:nth-child(odd) { border-left: 0; }
+
+    .rodape .container { flex-direction: column; align-items: flex-start; }
+    .rodape__credito { padding: 18px 20px 26px; text-align: left; }
+    .whatsapp { right: 16px; bottom: 16px; }
+}
+
+@media (max-width: 700px) {
+    .formulario { gap: 28px 20px; padding: 30px 22px; }
+    .opcoes { gap: 8px; }
+    .opcoes span { padding-inline: 15px; }
+}
+
+/* Dia e local um embaixo do outro */
+@media (max-width: 460px) {
+    .campo--meio { grid-column: 1 / -1; }
+}
+
+/* ========================================
+   RESPONSIVO — CELULAR PEQUENO (até 360px)
+======================================== */
+@media (max-width: 360px) {
+    .servicos__grade { grid-template-columns: 1fr; }
+    .nome small { font-size: .6875rem; }
+    .publico { grid-template-columns: 1fr; }
+    .publico li { aspect-ratio: 4 / 3.4; }
+}
+
+/* ========================================
+   ACESSIBILIDADE — MENOS MOVIMENTO
+======================================== */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .com-js [data-aparecer] { opacity: 1; transform: none; }
+}
